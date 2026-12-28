@@ -136,3 +136,127 @@ header h1 {
     letter-spacing: 1px;
     margin: 16px 0 8px 4px;
 }
+/* Detail screen */
+#detail-screen {
+    padding: 0 0 100px 0;
+}
+
+#detail-header {
+    background: #16213e;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 60px;
+    z-index: 90;
+}
+
+.btn-back {
+    background: transparent;
+    color: #e94560;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+#detail-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#detail-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+}
+
+.stat-box {
+    background: #16213e;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-label {
+    color: #aaa;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    color: #e94560;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Sets today */
+#sets-today {
+    padding: 0 16px;
+    margin-bottom: 16px;
+}
+
+.set-item {
+    background: #16213e;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.set-number {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.set-values {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.no-sets {
+    color: #aaa;
+    font-size: 0.9rem;
+    padding: 8px 0;
+}
+
+/* Add set form */
+#add-set-form {
+    padding: 0 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    color: #aaa;
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    background: #16213e;
+    border: 1px solid #0f3460;
+    color: #eee;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #e94560;
+}
