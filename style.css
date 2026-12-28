@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+}
+
+header {
+    background: #16213e;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 1.3rem;
+    color: #e94560;
+}
+
+.btn-primary {
+    background: #e94560;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.btn-primary:active {
+    opacity: 0.8;
+}
+
+.btn-logout {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #aaa;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Login screen */
+#login-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 60px);
+    padding: 20px;
+}
+
+.login-box {
+    text-align: center;
+    background: #16213e;
+    padding: 40px 30px;
+    border-radius: 16px;
+    max-width: 320px;
+    width: 100%;
+}
+
+.login-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.login-box p {
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+/* Exercise list */
+#main-screen {
+    padding: 16px;
+}
+
+.exercise-item {
+    background: #16213e;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.exercise-item:active {
+    background: #0f3460;
+}
+
+.exercise-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.exercise-count {
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.exercise-arrow {
+    color: #e94560;
+    font-size: 1.3rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #aaa;
+}
+
+.section-title {
+    color: #aaa;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 16px 0 8px 4px;
+}
