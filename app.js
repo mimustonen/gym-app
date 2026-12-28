@@ -102,14 +102,138 @@ async function loadExercises() {
     }
 }
 
-// ─── Exercise detail (placeholder for next step) ─────────────────────────────
+// ─── Exercise detail ──────────────────────────────────────────────────────────
 
-function openExercise(id, name) {
-    alert(`Avataan: ${name}\n(Tulossa pian!)`);
+let currentExercise = null;
+let allWorkouts = [];
+
+async function openExercise(id, name) {
+    currentExercise = { id, name };
+
+    // Switch screens
+    document.getElementById('main-screen').classList.add('hidden');
+    document.getElementById('detail-screen').classList.remove('hidden');
+    document.getElementById('detail-title').textContent = name;
+
+    // Reset stats
+    document.getElementById('stat-last').textContent = '-';
+    document.getElementById('stat-avg').textContent = '-';
+    document.getElementById('sets-list').innerHTML = '<div class="no-sets">Ladataan...</div>';
+
+    // Load workout data
+    allWorkouts = await sheetsGet('Treenikirja!A2:E1000');
+    renderStats(name);
+    renderTodaySets(name);
 }
+
+function renderStats(name) {
+    const workouts = allWorkouts.filter(r => r[1] === name);
+
+    // Last session
+    if (workouts.length > 0) {
+        const lastDate = workouts[workouts.length - 1][0];
+        const lastSets = workouts.filter(r => r[0] === lastDate);
+        const lastText = lastSets.map(r => `${r[4]}kg × ${r[3]}`).join(', ');
+        document.getElementById('stat-last').textContent = lastText;
+    }
+
+    // 3 month average
+    const threeMonthsAgo = new Date();
+    threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+    const recent = workouts.filter(r => new Date(r[0]) >= threeMonthsAgo);
+    if (recent.length > 0) {
+        const avg = recent.reduce((sum, r) => sum + parseFloat(r[4]), 0) / recent.length;
+        document.getElementById('stat-avg').textContent = avg.toFixed(1) + ' kg';
+    }
+}
+
+function renderTodaySets(name) {
+    const today = new Date().toISOString().split('T')[0];
+    const todaySets = allWorkouts.filter(r => r[0] === today && r[1] === name);
+    const list = document.getElementById('sets-list');
+
+    if (todaySets.length === 0) {
+        list.innerHTML = '<div class="no-sets">Ei settejä vielä tänään</div>';
+        return;
+    }
+
+    list.innerHTML = todaySets.map((r, i) => `
+        <div class="set-item">
+            <span class="set-number">Setti ${i + 1}</span>
+            <span class="set-values">${r[4]} kg × ${r[3]} toistoa</span>
+        </div>
+    `).join('');
+}
+
+// ─── Save set ─────────────────────────────────────────────────────────────────
+
+async function saveSet() {
+    const weight = document.getElementById('input-weight').value;
+    const reps = document.getElementById('input-reps').value;
+
+    if (!weight || !reps) {
+        alert('Syötä paino ja toistot!');
+        return;
+    }
+
+    const btn = document.getElementById('btn-save-set');
+    btn.textContent = 'Tallennetaan...';
+    btn.disabled = true;
+
+    const today = new Date().toISOString().split('T')[0];
+    const row = [[today, currentExercise.name, '', reps, weight]];
+
+    try {
+        await sheetsAppend('Treenikirja!A:E', row);
+
+        // Clear inputs
+        document.getElementById('input-weight').value = '';
+        document.getElementById('input-reps').value = '';
+
+        // Reload sets
+        allWorkouts = await sheetsGet('Treenikirja!A2:E1000');
+        renderTodaySets(currentExercise.name);
+        renderStats(currentExercise.name);
+
+    } catch (error) {
+        alert('Virhe tallennuksessa!');
+        console.error(error);
+    }
+
+    btn.textContent = 'Tallenna setti';
+    btn.disabled = false;
+}
+
+// ─── Google Sheets append ─────────────────────────────────────────────────────
+
+async function sheetsAppend(range, values) {
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${range}:append?valueInputOption=USER_ENTERED`;
+    await fetch(url, {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ values })
+    });
+}
+
+// ─── Back button ──────────────────────────────────────────────────────────────
+
+function initDetailScreen() {
+    document.getElementById('btn-back').addEventListener('click', () => {
+        document.getElementById('detail-screen').classList.add('hidden');
+        document.getElementById('main-screen').classList.remove('hidden');
+        loadExercises();
+    });
+
+    document.getElementById('btn-save-set').addEventListener('click', saveSet);
+}
+
 
 // ─── Init ────────────────────────────────────────────────────────────────────
 
 window.onload = () => {
     initGoogleAuth();
+    initDetailScreen();
 };
