@@ -142,7 +142,7 @@ function renderStats(name) {
     threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
     const recent = workouts.filter(r => new Date(r[0]) >= threeMonthsAgo);
     if (recent.length > 0) {
-        const avg = recent.reduce((sum, r) => sum + parseFloat(r[4]), 0) / recent.length;
+        const avg = recent.reduce((sum, r) => sum + parseFloat(r[4].toString().replace(',', '.')), 0) / recent.length;
         document.getElementById('stat-avg').textContent = avg.toFixed(1) + ' kg';
     }
 }
@@ -168,7 +168,7 @@ function renderTodaySets(name) {
 // ─── Save set ─────────────────────────────────────────────────────────────────
 
 async function saveSet() {
-    const weight = document.getElementById('input-weight').value;
+    const weight = document.getElementById('input-weight').value.replace('.', ',')
     const reps = document.getElementById('input-reps').value;
 
     if (!weight || !reps) {
