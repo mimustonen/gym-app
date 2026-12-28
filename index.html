@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Treenikirja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>💪 Treenikirja</h1>
+            <button id="btn-logout" class="btn-logout hidden">Kirjaudu ulos</button>
+        </header>
+
+        <div id="login-screen">
+            <div class="login-box">
+                <h2>Tervetuloa!</h2>
+                <p>Kirjaudu sisään Google-tilillä</p>
+                <button id="btn-login" class="btn-primary">Kirjaudu Google-tilillä</button>
+            </div>
+        </div>
+
+        <div id="main-screen" class="hidden">
+            <div id="exercise-list"></div>
+        </div>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="app.js"></script>
+</body>
+</html>
