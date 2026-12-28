@@ -133,7 +133,7 @@ function renderStats(name) {
     if (workouts.length > 0) {
         const lastDate = workouts[workouts.length - 1][0];
         const lastSets = workouts.filter(r => r[0] === lastDate);
-        const lastText = lastSets.map(r => `${r[4]}kg × ${r[3]}`).join(', ');
+        const lastText = lastSets.map(r => `${r[3]}kg × ${r[2]}`).join(', ');
         document.getElementById('stat-last').textContent = lastText;
     }
 
@@ -142,7 +142,7 @@ function renderStats(name) {
     threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
     const recent = workouts.filter(r => new Date(r[0]) >= threeMonthsAgo);
     if (recent.length > 0) {
-        const avg = recent.reduce((sum, r) => sum + parseFloat(r[4].toString().replace(',', '.')), 0) / recent.length;
+        const avg = recent.reduce((sum, r) => sum + parseFloat(r[3].toString().replace(',', '.')), 0) / recent.length;
         document.getElementById('stat-avg').textContent = avg.toFixed(1) + ' kg';
     }
 }
@@ -158,33 +158,30 @@ function renderTodaySets(name) {
     }
 
     list.innerHTML = todaySets.map((r, i) => `
-        <div class="set-item">
-            <span class="set-number">Setti ${i + 1}</span>
-            <span class="set-values">${r[4]} kg × ${r[3]} toistoa</span>
-        </div>
+    <div class="set-item">
+        <span class="set-number">Setti ${i + 1}</span>
+        <span class="set-values">${r[3]} kg × ${r[2]} toistoa</span>
+    </div>
     `).join('');
+
 }
 
 // ─── Save set ─────────────────────────────────────────────────────────────────
 
 async function saveSet() {
-    const weight = document.getElementById('input-weight').value.replace('.', ',')
-    const reps = document.getElementById('input-reps').value;
+    const weight = document.getElementById('input-weight').value.replace('.', ',');
+const reps = document.getElementById('input-reps').value;
 
-    if (!weight || !reps) {
-        alert('Syötä paino ja toistot!');
-        return;
-    }
+if (!weight || !reps) {
+    alert('Syötä paino ja toistot!');
+    return;
+}
 
-    const btn = document.getElementById('btn-save-set');
-    btn.textContent = 'Tallennetaan...';
-    btn.disabled = true;
+const today = new Date().toISOString().split('T')[0];
+const row = [[today, currentExercise.name, reps, weight]];
 
-    const today = new Date().toISOString().split('T')[0];
-    const row = [[today, currentExercise.name, '', reps, weight]];
-
-    try {
-        await sheetsAppend('Treenikirja!A:E', row);
+try {
+    await sheetsAppend('Treenikirja!A:D', row);
 
         // Clear inputs
         document.getElementById('input-weight').value = '';
