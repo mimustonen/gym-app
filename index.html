@@ -25,6 +25,43 @@
         <div id="main-screen" class="hidden">
             <div id="exercise-list"></div>
         </div>
+        <div id="detail-screen" class="hidden">
+            <div id="detail-header">
+                <button id="btn-back" class="btn-back">‹ Takaisin</button>
+                <h2 id="detail-title"></h2>
+            </div>
+
+            <div id="detail-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Edellinen kerta</div>
+                    <div id="stat-last" class="stat-value">-</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Keskiarvo 3kk</div>
+                    <div id="stat-avg" class="stat-value">-</div>
+                </div>
+            </div>
+
+            <div id="sets-today">
+                <div class="section-title">Tänään</div>
+                <div id="sets-list"></div>
+            </div>
+
+            <div id="add-set-form">
+                <div class="section-title">Lisää setti</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Paino (kg)</label>
+                        <input type="number" id="input-weight" step="0.5" min="0" placeholder="80">
+                    </div>
+                    <div class="form-group">
+                        <label>Toistot</label>
+                        <input type="number" id="input-reps" min="1" placeholder="10">
+                    </div>
+                </div>
+                <button id="btn-save-set" class="btn-primary">Tallenna setti</button>
+            </div>
+        </div>            
     </div>
 
     <script src="https://accounts.google.com/gsi/client" async defer></script>
